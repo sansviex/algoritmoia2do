@@ -1,0 +1,80 @@
+    def mover_hacia(self, target_x, target_y):
+        """Calcula el movimiento hacia un objetivo (método simple)"""
+        dx = target_x - self.x
+        dy = target_y - self.y
+        
+        if dx != 0:
+            dx = dx / abs(dx)
+        if dy != 0:
+            dy = dy / abs(dy)
+        
+        return (int(dx), int(dy))
+    
+    def actualizar(self, objetos_entorno):
+        """Ciclo principal del agente con gestión de energía mejorada"""
+        # Percibir
+        self.percibir_entorno(objetos_entorno)
+        
+        # Decidir
+        dx, dy = self.tomar_decision()
+        
+        # Calcular costo energético del movimiento
+        distancia_movimiento = math.sqrt(dx*dx + dy*dy)
+        costo_energia_class AgenteGato:
+    """Agente inteligente que simula un gato doméstico con aprendizaje"""
+    
+    def __init__(self, x, y):
+        # Posición
+        self.x = x
+        self.y = y
+        self.historia_posiciones = deque(maxlen=50)
+        
+        # Medidas de rendimiento
+        self.energia = 100
+        self.hambre = 50
+        self.sed = 50
+        self.estres = 20
+        self.comodidad = 70
+        self.supervivencia = 100
+        
+        # Estado mental y memoria
+        self.estado = EstadoMental.EXPLORANDO
+        self.memoria = {}  # Memoria de objetos encontrados
+        self.objetivo_actual = None
+        self.tiempo_en_estado = 0
+        
+        # Sensores (rango de percepción)
+        self.rango_vision = 5  # Visión nocturna
+        self.rango_olfato = 3
+        self.rango_auditivo = 7
+        
+        # Actuadores
+        self.velocidad = 1
+        self.puede_trepar = True
+        self.maullido_cooldown = 0
+        
+        # Modelo del entorno (parcialmente observable)
+        self.mapa_conocido = {}
+        self.objetos_percibidos = []
+        
+        # NUEVO: Sistema de aprendizaje
+        self.q_table = {}  # Tabla Q para aprendizaje por refuerzo
+        self.alpha = 0.1  # Tasa de aprendizaje
+        self.gamma = 0.9  # Factor de descuento
+        self.epsilon = 0.2  # Exploración vs explotación
+        
+        # NUEVO: Memoria espacial mejorada
+        self.mapa_calor_recursos = np.zeros((GRID_SIZE, GRID_SIZE))
+        self.mapa_calor_peligros = np.zeros((GRID_SIZE, GRID_SIZE))
+        self.zonas_exploradas = set()
+        
+        # NUEVO: Historial de aprendizaje
+        self.experiencias = deque(maxlen=1000)
+        self.recompensa_acumulada = 0
+        self.decisiones_eficientes = 0
+        self.decisiones_totales = 0
+        
+        # NUEVO: Predicción de necesidades
+        self.tasa_hambre = 0.5
+        self.tasa_sed = 0.7
+        self.tasa_energia = 0.3
